@@ -1,0 +1,39 @@
+/* systemc-rs 文档的轻量主题调整 */
+
+.wy-side-nav-search {
+  background-color: #274b7a;
+}
+
+.wy-side-nav-search > a img.logo {
+  width: 88px;
+}
+
+.wy-nav-top {
+  background: #274b7a;
+}
+
+.wy-menu-vertical header,
+.wy-menu-vertical p.caption {
+  color: #7fb3e8;
+}
+
+.rst-content code.literal {
+  color: #1f4e79;
+  background: #f2f6fb;
+  border: 1px solid #e1e9f2;
+  padding: 0 3px;
+}
+
+.rst-content table.docutils {
+  width: 100%;
+}
+
+.rst-content .section > table.docutils td,
+.rst-content .section > table.docutils th {
+  white-space: normal;
+}
+
+.rst-content pre.literal-block,
+.rst-content div[class^="highlight"] {
+  border-radius: 4px;
+}
