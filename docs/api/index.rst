@@ -17,6 +17,7 @@ API 参考
    tlm
    tlm1
    sys
+   cheatsheet
 
 本参考按模块组织。所有类型都位于 crate 根：
 

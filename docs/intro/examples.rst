@@ -25,6 +25,12 @@
    * - ``tlm1_analysis``
      - ``cargo run --example tlm1_analysis``
      - TLM-1 analysis 发布/订阅与 quantum keeper
+   * - ``pipeline``
+     - ``cargo run --example pipeline``
+     - 三级时序流水线与端口互连
+   * - ``fifo_producer_consumer``
+     - ``cargo run --example fifo_producer_consumer``
+     - FIFO 背压与阻塞握手
 
 ``counter`` 的输出（截选）：
 

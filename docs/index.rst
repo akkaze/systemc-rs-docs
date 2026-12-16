@@ -33,7 +33,7 @@ delta 周期和仿真时间；同时提供 TLM-2.0 的套接字、通用负载�
      - ``extern "C"`` 门面（``shim/``）+ 手写绑定；构建脚本负责定位并链接 SystemC
    * - ``systemc-rs``
      - 高层安全封装
-     - ``Time`` / ``Signal<T>`` / ``Clock`` / ``Event`` / ``Module`` / ``Simulator`` / ``TraceFile``
+     - ``Time`` / ``Signal`` / ``Port`` / ``Fifo`` / ``Module`` / ``Simulator`` / TLM-1/2
 
 整体分层：
 
@@ -90,10 +90,17 @@ delta 周期和仿真时间；同时提供 TLM-2.0 的套接字、通用负载�
    intro/examples
 
 .. toctree::
+   :maxdepth: 3
+   :caption: 教程
+
+   tutorials/index
+
+.. toctree::
    :maxdepth: 2
    :caption: 参考
 
    api/index
+   api/cheatsheet
    intro/architecture
 
 .. toctree::
