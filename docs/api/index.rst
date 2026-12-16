@@ -11,6 +11,7 @@ API 参考
    module
    simulator
    trace
+   tlm
    sys
 
 本参考按模块组织。所有类型都位于 crate 根：

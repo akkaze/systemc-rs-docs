@@ -15,7 +15,7 @@ systemc-rs — SystemC 的 Rust 绑定
 
 ``systemc-rs`` 为 Accellera SystemC 仿真内核提供符合 Rust 习惯的安全封装：
 用类型化信号、时钟、事件和模块进程搭建模型，由原生 C++ 内核负责调度、
-delta 周期和仿真时间。
+delta 周期和仿真时间；同时提供 TLM-2.0 的套接字、通用负载与 LT/AT 传输。
 
 
 两个 crate

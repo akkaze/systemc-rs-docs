@@ -37,6 +37,8 @@
      - 定时推进、单 delta 推进、暂停、停止、查询当前时间与 delta 计数
    * - 波形
      - VCD 追踪（信号与时钟），``TraceFile`` 析构时关闭并刷新
+   * - TLM-2.0
+     - 套接字绑定、通用负载、``b_transport``、``nb_transport``、DMI、debug transport
    * - 时间
      - 飞秒整数精度的 ``Time``，与 SystemC 时间单位互转
 
@@ -46,7 +48,8 @@
 * 端口与导出（``sc_in`` / ``sc_out`` / ``sc_export``）——目前模块之间通过共享
   ``Signal`` 连接；
 * 定宽位向量与定点类型（``sc_uint`` / ``sc_int`` / ``sc_fixed``）；
-* TLM-2.0（``tlm_initiator_socket`` 等）；
+* TLM-1（``tlm_fifo``、analysis port、``tlm_transport_if``）；
+* 自定义 TLM 扩展（``tlm_extension``）；
 * ``sc_spawn`` 动态进程与 ``sc_report`` 自定义处理。
 
 这些都在路线图中，接口会以增量方式加入，不破坏既有 API。

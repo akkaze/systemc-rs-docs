@@ -16,6 +16,9 @@
    * - ``counter``
      - ``cargo run --example counter``
      - 时钟、复位、方法进程、VCD 追踪
+   * - ``tlm_lt``
+     - ``cargo run --example tlm_lt``
+     - TLM-2.0 阻塞传输：Rust 目标端内存 + Rust 发起端读写
 
 ``counter`` 的输出（截选）：
 

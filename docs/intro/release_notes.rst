@@ -1,6 +1,25 @@
 版本记录
 ========
 
+0.2.0
+-----
+
+**TLM-2.0 支持**
+
+* ``tlm`` 模块：``TlmTarget`` / ``TlmInitiator`` 套接字封装与绑定；
+* ``Transaction`` / ``TransactionRef``：通用负载（命令、地址、数据、字节使能、
+  streaming width、响应状态）；
+* 阻塞传输 ``b_transport``、非阻塞传输 ``nb_transport_fw`` / ``nb_transport_bw``；
+* DMI：``get_direct_mem_ptr`` 授权与 ``invalidate_dmi`` 失效通知；
+* Debug transport：``transport_dbg``；
+* 全部回调带 panic 隔离；
+* 新增示例 ``tlm_lt`` 与集成测试 ``tests/tlm.rs``。
+
+**systemc-sys**
+
+* 新增 TLM-2.0 的 C ABI：负载访问器、target/initiator 套接字、DMI 描述符；
+* 兼容 SystemC 2.3.x 与 3.0.x 的 ``tlm_phase`` / ``tlm_dmi`` API 差异。
+
 0.1.1
 -----
 

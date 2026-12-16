@@ -9,6 +9,8 @@
 * SystemC 2.3.x 或 3.0.x 的开发文件（头文件 + 库）；
 * 使用仓库内子仓构建 SystemC 时需要 CMake 3.16+ 与 Make/Ninja。
 
+TLM-2.0 是 SystemC 的头文件实现，随开发文件一同提供，不需要额外链接库。
+
 在 ``Cargo.toml`` 中加入依赖：
 
 .. code-block:: toml
