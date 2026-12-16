@@ -1,6 +1,34 @@
 版本记录
 ========
 
+0.3.0
+-----
+
+**RTL 覆盖扩展**
+
+* ``Port<T>``：``sc_in`` / ``sc_out`` / ``sc_inout``，支持信号绑定与默认事件；
+* ``Fifo<T>``：阻塞/非阻塞读写、peek、占用量查询（底层 ``tlm_fifo``）；
+* ``Mutex`` / ``Semaphore`` 同步原语；
+* ``wait_all`` / ``wait_any`` 及超时版本（事件 and/or 列表）；
+* ``Process`` 与 ``spawn_thread``：进程句柄（suspend/resume/kill/reset）与动态进程；
+* ``Object`` / ``top_level_objects`` / ``find_object`` 层次查询；
+* ``report_info`` / ``report_warning`` / ``report_error`` / ``report_fatal``。
+
+**TLM 覆盖扩展**
+
+* ``tlm::TlmFifo``：TLM-1 put/get/peek 接口；
+* ``AnalysisPort`` / ``AnalysisSubscriber``：analysis 发布/订阅；
+* ``tlm::QuantumKeeper``：LT 时间解耦；
+* ``TransactionRef::acquire`` / ``release`` / ``ref_count`` 负载引用计数。
+
+**其他**
+
+* 新增示例 ``rtl_ports``、``tlm1_analysis``，新增集成测试 ``tests/rtl.rs``、
+  ``tests/tlm1.rs``；
+* 修复端口/analysis 端口的宿主模块构造（``sc_module_name`` 生命周期）；
+* 动态进程改用 ``sc_spawn`` 的 functor 形式，兼容 SystemC 2.3.x 与 3.0.x；
+* README 拆分为英文 ``README.md`` 与中文 ``README.zh-CN.md``。
+
 0.2.0
 -----
 

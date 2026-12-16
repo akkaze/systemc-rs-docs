@@ -38,18 +38,25 @@
    * - 波形
      - VCD 追踪（信号与时钟），``TraceFile`` 析构时关闭并刷新
    * - TLM-2.0
-     - 套接字绑定、通用负载、``b_transport``、``nb_transport``、DMI、debug transport
+     - 套接字绑定、通用负载、``b_transport``、``nb_transport``、DMI、debug transport、引用计数
+   * - 端口与通道
+     - ``sc_in`` / ``sc_out`` / ``sc_inout`` 端口；``sc_fifo`` / ``tlm_fifo`` 阻塞与非阻塞 FIFO
+   * - 同步与进程
+     - ``sc_mutex``、``sc_semaphore``、事件 and/or 列表、进程句柄、``sc_spawn`` 动态进程
+   * - 层次与报告
+     - ``sc_object`` 遍历、``sc_find_object``、``sc_report`` 四种级别
+   * - TLM-1 与时间解耦
+     - analysis 发布/订阅、``tlm_quantumkeeper``
    * - 时间
      - 飞秒整数精度的 ``Time``，与 SystemC 时间单位互转
 
 尚未覆盖
 --------
 
-* 端口与导出（``sc_in`` / ``sc_out`` / ``sc_export``）——目前模块之间通过共享
-  ``Signal`` 连接；
-* 定宽位向量与定点类型（``sc_uint`` / ``sc_int`` / ``sc_fixed``）；
-* TLM-1（``tlm_fifo``、analysis port、``tlm_transport_if``）；
-* 自定义 TLM 扩展（``tlm_extension``）；
-* ``sc_spawn`` 动态进程与 ``sc_report`` 自定义处理。
+* 定宽位向量与定点类型（``sc_uint`` / ``sc_int`` / ``sc_fixed`` / ``sc_bv``）；
+* ``sc_export`` 导出与 ``sc_vector`` 向量化结构；
+* ``SC_CTHREAD`` 时钟线程进程；
+* 自定义 TLM 扩展（``tlm_extension``）与自定义协议；
+* ``sc_report`` 自定义处理器与 ``sc_spawn`` 的 method 进程选项。
 
 这些都在路线图中，接口会以增量方式加入，不破坏既有 API。

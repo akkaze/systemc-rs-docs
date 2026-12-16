@@ -7,8 +7,8 @@ author = "anchor"
 copyright = "2026, anchor"
 
 # 与 crate 版本保持一致
-version = "0.2"
-release = "0.2.0"
+version = "0.3"
+release = "0.3.0"
 html_title = f"systemc-rs {release} 文档"
 
 extensions = [

@@ -19,6 +19,12 @@
    * - ``tlm_lt``
      - ``cargo run --example tlm_lt``
      - TLM-2.0 阻塞传输：Rust 目标端内存 + Rust 发起端读写
+   * - ``rtl_ports``
+     - ``cargo run --example rtl_ports``
+     - 端口互连、时序逻辑、FIFO 缓冲
+   * - ``tlm1_analysis``
+     - ``cargo run --example tlm1_analysis``
+     - TLM-1 analysis 发布/订阅与 quantum keeper
 
 ``counter`` 的输出（截选）：
 
