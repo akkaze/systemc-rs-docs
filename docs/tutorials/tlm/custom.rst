@@ -75,6 +75,41 @@ manager 与旧值释放规则。
 ``Transaction::set_extension(Security {...})`` 自动实例化 C++ 模板。完整的双向深拷贝、
 替换、移除与释放测试见 ``systemc-rs/tests/tlm_extension.rs``。
 
+映射给 Rust
+~~~~~~~~~~~
+
+C++ 适配函数返回扩展中 C 布局数据的借用指针，例如 ``&extension->domain``。不要把包含
+虚表指针的 C++ 扩展对象整体强转为 Rust 结构体。Rust 侧声明相同布局，并用
+``NativeExtension`` 关联该适配器：
+
+.. code-block:: rust
+
+   #[repr(C)]
+   struct SecurityView {
+       domain: u32,
+   }
+
+   extern "C" {
+       fn security_domain(
+           payload: *const systemc_sys::sysc_tlm_payload,
+       ) -> *mut u32;
+   }
+
+   unsafe impl NativeExtension for SecurityView {
+       unsafe fn get(
+           payload: *const systemc_sys::sysc_tlm_payload,
+       ) -> *mut Self {
+           security_domain(payload) as *mut Self
+       }
+   }
+
+   let domain = txn.native_extension::<SecurityView>().map(|ext| ext.domain);
+
+``native_extension()`` / ``native_extension_mut()`` 也可用于 ``TransactionRef``。返回的
+引用不拥有对象，不能越过负载或扩展的生命周期；可变视图直接写回 C++ 数据区域。原生
+``clone()`` / ``copy_from()`` 继续负责 GP 深拷贝，Rust 不需要复制 C++ 对象。完整的
+C++ 目标附加扩展、Rust 读取并写回示例见 ``systemc-rs/tests/interop.rs``。
+
 自定义协议
 ----------
 
