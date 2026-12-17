@@ -134,6 +134,10 @@ TLM
      - ``Port<T>::bind_external_signal(path)``
    * - ``sc_in<bool>`` 时钟端口
      - ``Clock::bind_external_port(path)``
+   * - ``get_direct_mem_ptr`` / ``invalidate_dmi``
+     - ``TlmInitiator::get_direct_mem_ptr`` / ``on_invalidate_dmi``
+   * - ``transport_dbg``
+     - ``TlmInitiator::transport_dbg`` / ``TlmTarget::on_transport_dbg``
    * - 绑定结果
      - ``BindStatus::{Ok,NotFound,WrongKind}``
 

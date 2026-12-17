@@ -2,7 +2,8 @@
 =========================
 
 完整示例：``systemc-rs/examples/interop.rs`` 与 ``examples/interop/cpp_model.cpp``；
-自动验证：``systemc-rs/tests/interop.rs``。
+自动验证：``systemc-rs/tests/interop.rs``。示例覆盖 LT、AT、DMI、debug transport
+与 quantum keeper。
 
 已有的 C++ 模型（无论是自研还是第三方 IP）不需要改造成 Rust：Rust 主程序创建它、
 按层次名绑定端口和套接字，然后双方在同一个 SystemC 调度器里运行。顶层入口始终是
@@ -138,6 +139,68 @@ Rust 发起端调用 C++ 目标端，延迟由目标端写回：
        *delay = *delay + Time::from_ns(5.0);
    });
    assert_eq!(target.bind_external("cpp_cpu.initiator"), BindStatus::Ok);
+
+DMI：直接访存授权
+-----------------
+
+DMI（Direct Memory Interface）让发起端拿到目标端内存的裸指针，后续读写绕过
+``b_transport``。互操作层把 C++ 目标端的 ``tlm_dmi`` 原样映射成 ``Dmi``，
+不复制、不中转：
+
+.. figure:: /_static/diagrams/interop_dmi_flow.svg
+   :width: 100%
+   :alt: DMI 授权、直接访存与失效流程
+
+.. code-block:: rust
+
+   let mut probe = Transaction::read(0x30, 4);
+   let mut dmi = Dmi::default();
+   assert!(initiator.get_direct_mem_ptr(&mut probe, &mut dmi));
+   assert!(dmi.read_allowed && dmi.write_allowed);
+
+   // pointer 指向授权区间起点，偏移用 address - start_address 计算
+   unsafe {
+       let payload = [0x11u8, 0x22, 0x33, 0x44];
+       std::ptr::copy_nonoverlapping(payload.as_ptr(), dmi.pointer.add(0x30), 4);
+   }
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 70
+
+   * - 字段
+     - 含义
+   * - ``start_address`` / ``end_address``
+     - 授权的闭区间，越界访问属于未定义行为
+   * - ``pointer``
+     - 直接访问指针，指向 ``start_address``
+   * - ``read_allowed`` / ``write_allowed``
+     - 读写权限，由目标端的 ``allow_read_write()`` 等决定
+   * - ``read_latency`` / ``write_latency``
+     - 命中时的近似延迟，可交给 quantum keeper 累加
+
+目标端收回授权时，C++ 的 ``invalidate_dmi`` 会调到 Rust 回调：
+
+.. code-block:: rust
+
+   initiator.on_invalidate_dmi(|start, end| {
+       // 丢弃缓存的 dmi.pointer，重新申请或回退到 b_transport
+       println!("DMI 失效：{start:#x}..={end:#x}");
+   });
+
+debug transport 不推进仿真时间，适合调试器、寄存器检查与快照：
+
+.. code-block:: rust
+
+   let mut dbg = Transaction::read(0x30, 4);
+   let transferred = initiator.transport_dbg(&mut dbg);
+   assert_eq!(transferred, 4);
+   assert_eq!(dbg.data(), &[0x11, 0x22, 0x33, 0x44]);
+
+.. warning::
+
+   ``Dmi::pointer`` 的生命周期由 C++ 目标端决定。不要把它保存到仿真结束后，
+   也不要在 ``on_invalidate_dmi`` 之后继续使用。
 
 用 QuantumKeeper 做时间解耦
 ------------------------------------
