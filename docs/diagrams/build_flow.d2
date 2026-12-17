@@ -1,4 +1,5 @@
 direction: down
+**.style.font-size: 20
 
 classes: {
   decision: {
@@ -42,6 +43,7 @@ classes: {
   }
   edge: {
     style: {
+      font-size: 24
       stroke: "#5b6b7c"
       font-color: "#5b6b7c"
     }
@@ -66,7 +68,7 @@ pkg: "pkg-config systemc" {
 fail: "报错并提示三种方式" {
   class: failure
 }
-shim: "编译 shim/systemc_shim.cpp\n输出链接参数" {
+shim: "编译 shim/*.cpp\n输出链接参数" {
   class: build
 }
 

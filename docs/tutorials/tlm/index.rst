@@ -22,4 +22,4 @@ TLM 建模教程
    * - :doc:`dmi_debug`
      - DMI 直访、失效通知、debug transport
    * - :doc:`cpp_interop`
-     - 按层次名绑定 C++ 模块、LT/AT 双向互操作、quantum keeper 解耦
+     - 按层次名绑定 C++ 模块、LT/AT 双向互操作
