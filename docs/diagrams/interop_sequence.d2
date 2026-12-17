@@ -7,47 +7,59 @@ cpp_target: "C++ example_target"
 cpp_initiator: "C++ example_initiator"
 rust_target: "Rust TlmTarget"
 
-driver -> initiator: "b_transport(write 0x20)" {
-  style.font-size: 24
-}
-initiator -> cpp_target: "b_transport" {
-  style.font-size: 24
-}
-cpp_target -> initiator: "TLM_OK_RESPONSE, delay 10 ns" {
-  style.font-size: 24
-}
-initiator -> driver: "返回延迟" {
-  style.font-size: 24
+lt: "Rust → C++：阻塞传输" {
+  shape: edge-group
+
+  driver -> initiator: "b_transport(write 0x20)" {
+    style.font-size: 24
+  }
+  initiator -> cpp_target: "b_transport" {
+    style.font-size: 24
+  }
+  cpp_target -> initiator: "TLM_OK_RESPONSE, delay 10 ns" {
+    style.font-size: 24
+  }
+  initiator -> driver: "返回延迟" {
+    style.font-size: 24
+  }
 }
 
-driver -> initiator: "nb_transport_fw(BEGIN_REQ)" {
-  style.font-size: 24
-}
-initiator -> cpp_target: "nb_transport_fw" {
-  style.font-size: 24
-}
-cpp_target -> initiator: "TLM_UPDATED / END_REQ" {
-  style.font-size: 24
-}
-initiator -> driver: "Phase::EndReq" {
-  style.font-size: 24
-}
-cpp_target -> initiator: "nb_transport_bw(BEGIN_RESP) @ 时钟上升沿" {
-  style.font-size: 24
-}
-initiator -> driver: "Phase::BeginResp, 读数据有效" {
-  style.font-size: 24
+at: "Rust → C++：四阶段握手" {
+  shape: edge-group
+
+  driver -> initiator: "nb_transport_fw(BEGIN_REQ)" {
+    style.font-size: 24
+  }
+  initiator -> cpp_target: "nb_transport_fw" {
+    style.font-size: 24
+  }
+  cpp_target -> initiator: "TLM_UPDATED / END_REQ" {
+    style.font-size: 24
+  }
+  initiator -> driver: "Phase::EndReq" {
+    style.font-size: 24
+  }
+  cpp_target -> initiator: "nb_transport_bw(BEGIN_RESP) @ 时钟上升沿" {
+    style.font-size: 24
+  }
+  initiator -> driver: "Phase::BeginResp, 读数据有效" {
+    style.font-size: 24
+  }
 }
 
-cpp_initiator -> rust_target: "b_transport(0x40, write)" {
-  style.font-size: 24
-}
-rust_target -> cpp_initiator: "TLM_OK_RESPONSE, delay 5 ns" {
-  style.font-size: 24
-}
-cpp_initiator -> rust_target: "b_transport(0x40, read)" {
-  style.font-size: 24
-}
-rust_target -> cpp_initiator: "TLM_OK_RESPONSE, 数据自校验" {
-  style.font-size: 24
+reverse: "C++ → Rust：LT 自校验" {
+  shape: edge-group
+
+  cpp_initiator -> rust_target: "b_transport(0x40, write)" {
+    style.font-size: 24
+  }
+  rust_target -> cpp_initiator: "TLM_OK_RESPONSE, delay 5 ns" {
+    style.font-size: 24
+  }
+  cpp_initiator -> rust_target: "b_transport(0x40, read)" {
+    style.font-size: 24
+  }
+  rust_target -> cpp_initiator: "TLM_OK_RESPONSE, 数据自校验" {
+    style.font-size: 24
+  }
 }

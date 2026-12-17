@@ -1,0 +1,68 @@
+direction: right
+**.style.font-size: 20
+
+classes: {
+  module: {
+    shape: package
+    style: {
+      fill: "#e8f1ff"
+      stroke: "#2f6db3"
+      stroke-width: 2
+      font-color: "#123a63"
+    }
+  }
+  object: {
+    shape: rectangle
+    style: {
+      fill: "#e9f7ec"
+      stroke: "#2e7d32"
+      stroke-width: 2
+      border-radius: 8
+      font-color: "#1b4d1f"
+    }
+  }
+  edge: {
+    style: {
+      font-size: 24
+      stroke: "#5b6b7c"
+      font-color: "#5b6b7c"
+    }
+  }
+}
+
+root: "top_level_objects()" {
+  class: object
+}
+
+mem: "cpp_mem\nsc_module" {
+  class: module
+}
+target: "target\ntlm_target_socket" {
+  class: object
+}
+clk: "clk\nsc_in<bool>" {
+  class: object
+}
+value: "value\nsc_in<u32>" {
+  class: object
+}
+
+cpu: "cpp_cpu\nsc_module" {
+  class: module
+}
+initiator: "initiator\ntlm_initiator_socket" {
+  class: object
+}
+
+root -> mem
+root -> cpu
+mem -> target
+mem -> clk
+mem -> value
+cpu -> initiator
+
+initiator -> target: "bind_external\ncpp_cpu.initiator → cpp_mem.target" {
+  class: edge
+  style.stroke: "#7b3fa0"
+  style.stroke-dash: 5
+}

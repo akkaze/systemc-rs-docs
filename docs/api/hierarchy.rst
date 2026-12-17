@@ -24,6 +24,12 @@
 ``Object`` 提供 ``name`` / ``basename`` / ``kind`` / ``children`` / ``child_count``。
 层次查询在 elaboration 之后最有意义。
 
+.. figure:: /_static/diagrams/hierarchy_lookup.svg
+   :width: 100%
+   :alt: SystemC 对象树中的 cpp_mem.target 与 cpp_cpu.initiator
+
+   完整层次名由各级 ``basename`` 拼接；互操作绑定也使用相同的路径规则。
+
 报告
 ----
 

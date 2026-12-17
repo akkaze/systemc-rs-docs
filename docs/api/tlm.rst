@@ -20,6 +20,12 @@ TLM-2.0
    * - 通用负载
      - 命令、地址、数据、字节使能、streaming width、响应状态
 
+.. figure:: /_static/diagrams/tlm_classes.svg
+   :width: 100%
+   :alt: TlmInitiator、TlmTarget 与 Transaction 的 UML 类型关系
+
+   发起端拥有事务并调用传输接口；目标端通过回调接收借用的 ``TransactionRef``。
+
 发起端与目标端
 --------------
 
@@ -162,11 +168,41 @@ DMI 与 Debug
        // 目标端内存布局变化，之前的 DMI 指针失效
    });
 
+自定义扩展
+----------
+
+``Transaction`` 与 ``TransactionRef`` 支持按 Rust 类型区分的扩展：
+
+* ``set_extension<T: Clone + 'static>(value)``：设置或替换扩展；
+* ``extension::<T>()`` / ``extension_mut::<T>()``：读取扩展；
+* ``remove_extension::<T>()``：移除并释放扩展。
+
+一个负载可以同时携带多种扩展。扩展值由负载拥有，在 GP 深拷贝时通过 ``Clone``
+复制。实现使用已注册的 shim ``tlm_extension`` 容器，不会为每个 Rust 类型生成独立的
+C++ ``T::ID``；既有 C++ 扩展类型需要显式适配，不能按 Rust ``TypeId`` 自动互认。
+
+原生 ``tlm_extension<T>`` 则必须在 C++ 编译单元中定义并实现 ``clone()`` /
+``copy_from()``。C++ 适配层可包含 ``systemc_tlm_extension.hpp``，通过
+``get_native_extension<T>()`` / ``set_native_extension()`` 使用真实 ``T::ID``。
+
+自定义协议
+----------
+
+``CustomProtocol`` 通过协议 ID 和 Rust 标记类型隔离不同协议；
+``CustomTransaction`` 提供地址、数据和 ``metadata``，``CustomPhase`` 保存协议自定义的
+数值相位。``CustomTlmInitiator<P>`` 与 ``CustomTlmTarget<P>`` 支持 LT 和 AT，
+不同标记类型无法在 Rust API 中误绑定，C ABI 也会检查协议 ID。
+
+这里的 socket 使用独立的 shim payload / ``unsigned int`` phase 类型，不是默认 GP。
+协议 ID 只用于 C ABI 误绑定检查，不代表原生 C++ 类型身份，Rust 标记也不会生成新的
+traits。已有 C++ 自定义协议若采用其它 C++ 类型，仍需在门面层显式适配。
+
+完整示例见 :doc:`/tutorials/tlm/custom`。
+
 约束
 ----
 
 * 套接字宽度固定为 32 位，与 SystemC 默认值一致；
 * 传输必须发生在仿真时间推进之后（例如在 ``Module::thread`` 中），绑定则必须在
   ``Simulator::run`` 之前；
-* ``TransactionRef`` 不允许保存到回调之外，数据指针由发起端或目标端持有；
-* 目前只包装了通用负载（GP），扩展（``tlm_extension``）与自定义协议尚未暴露。
+* ``TransactionRef`` 不允许保存到回调之外，数据指针由发起端或目标端持有。
