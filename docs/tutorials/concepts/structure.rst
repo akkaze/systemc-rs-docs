@@ -85,6 +85,54 @@ SystemC 规定端口必须挂在某个 ``sc_module`` 下。本封装为每个端
    trace.close();
    assert_eq!(sig.read(), 0);
 
+可选模块属性宏
+--------------
+
+启用 ``macros`` feature 后，可以把模块构造与单拍时钟进程写在同一个 ``impl`` 块中：
+
+.. code-block:: rust
+
+   use systemc_rs::{sc_module, Clock, Signal, Time};
+
+   struct Counter {
+       clk: Clock,
+       rst: Signal<bool>,
+       value: Signal<u32>,
+   }
+
+   #[sc_module]
+   impl Counter {
+       #[sc_ctor]
+       fn new() -> Self {
+           Self {
+               clk: Clock::new("clk", Time::from_ns(10.0)),
+               rst: Signal::with_initial("rst", false),
+               value: Signal::new("value"),
+           }
+       }
+
+       #[cthread(clk.pos())]
+       #[reset(rst, high)]
+       fn run(&self) {
+           if self.rst.read() {
+               self.value.write(0);
+           } else {
+               self.value.write(self.value.read().wrapping_add(1));
+           }
+       }
+   }
+
+   let counter = Counter::new(); // 返回 Rc<Counter>
+
+宏只负责展开结构注册，进程仍使用原生 SystemC 事件调度。``Rc<Self>`` 保证回调中的
+模块引用在仿真期间有效；底层仍使用原生 ``Signal<T>``，不会退化为普通
+``Rc<Cell<T>>``。
+
+当前 ``#[cthread]`` 是**单拍同步进程**：每个时钟沿调用一次，函数内不需要也不能使用
+``wait().await``。``#[reset]`` 把复位激活沿加入敏感表，复位分支仍写在函数体内。需要
+多次 ``wait`` 的多周期时序继续使用 :doc:`../../api/process` 中的 ``Module::thread``。
+过程宏位于独立的 ``systemc-rs-macros`` crate，默认构建不启用。
+
 层次浏览
 --------
 
