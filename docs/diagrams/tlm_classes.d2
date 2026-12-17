@@ -43,6 +43,9 @@ Transaction: {
   +data_mut(): "&mut [u8]"
   +set_response(response)
   +set_byte_enable(enable)
+  +set_extension(value)
+  +extension(type)
+  +remove_extension(type): bool
 }
 
 TlmInitiator -> TlmTarget: "bind / LT / AT" {
