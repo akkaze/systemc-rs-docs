@@ -7,7 +7,7 @@ TLM 建模教程
    lt_memory
    at_protocol
    dmi_debug
-   analysis_monitor
+   cpp_interop
 
 .. list-table::
    :header-rows: 1
@@ -21,5 +21,5 @@ TLM 建模教程
      - AT 四阶段握手、前向/后向路径
    * - :doc:`dmi_debug`
      - DMI 直访、失效通知、debug transport
-   * - :doc:`analysis_monitor`
-     - analysis 监控器、订阅者生命周期
+   * - :doc:`cpp_interop`
+     - 按层次名绑定 C++ 模块、LT/AT 双向互操作、quantum keeper 解耦

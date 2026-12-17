@@ -8,9 +8,9 @@
 
 一个三级时序流水线，每级在时钟上升沿采样上一级的输出并加一：
 
-.. code-block:: text
-
-   source ──► [stage1] ──s1──► [stage2] ──s2──► [stage3] ──► result
+.. figure:: /_static/diagrams/pipeline_flow.svg
+   :width: 100%
+   :alt: 三级时序流水线的数据通路
 
 由于信号写在 update 阶段才生效，每级天然形成一个时钟周期的延迟。
 

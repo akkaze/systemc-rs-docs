@@ -1,0 +1,105 @@
+direction: down
+
+classes: {
+  rust: {
+    shape: package
+    style: {
+      fill: "#e8f1ff"
+      stroke: "#2f6db3"
+      stroke-width: 2
+      border-radius: 10
+      font-color: "#123a63"
+    }
+  }
+  bridge: {
+    shape: package
+    style: {
+      fill: "#fff3e0"
+      stroke: "#b26a00"
+      stroke-width: 2
+      border-radius: 10
+      font-color: "#5a3600"
+    }
+  }
+  kernel: {
+    shape: package
+    style: {
+      fill: "#e9f7ec"
+      stroke: "#2e7d32"
+      stroke-width: 2
+      border-radius: 10
+      font-color: "#1b4d1f"
+    }
+  }
+  cpp: {
+    shape: package
+    style: {
+      fill: "#f5ecfb"
+      stroke: "#7b3fa0"
+      stroke-width: 2
+      border-radius: 10
+      font-color: "#45205c"
+    }
+  }
+  link: {
+    style: {
+      stroke: "#5b6b7c"
+      font-color: "#5b6b7c"
+    }
+  }
+}
+
+user: "Rust 用户模型" {
+  class: rust
+  signals: "Signal / Clock / Event"
+  processes: "Module 闭包 / 时间"
+  tlm: "TlmInitiator / TlmTarget"
+}
+
+safe: "systemc-rs 安全 API" {
+  class: rust
+  handles: "类型化句柄与生命周期"
+  bind: "bind_external / BindStatus"
+  guard: "panic 隔离与错误映射"
+}
+
+sys: "systemc-sys + shim" {
+  class: bridge
+  ffi: "extern \"C\" 手写声明"
+  shim: "systemc_shim.cpp"
+  meta: "links = \"systemc\" 路径元数据"
+}
+
+kernel: "SystemC 内核" {
+  class: kernel
+  objects: "sc_object 层级树"
+  channels: "sc_signal / sc_port / sc_clock"
+  tlm2: "tlm_initiator_socket / tlm_target_socket"
+}
+
+cpp: "既有 C++ 模型" {
+  class: cpp
+  target: "example_target"
+  initiator: "example_initiator"
+  custom: "自有 sc_module"
+}
+
+user -> safe: "安全 API" {
+  class: link
+}
+safe -> sys: "unsafe FFI 调用" {
+  class: link
+}
+sys -> kernel: "C++ 编译单元" {
+  class: link
+}
+kernel <-> cpp: "sc_find_object + dynamic_cast\n按层次名绑定" {
+  class: link
+  style.stroke-dash: 5
+}
+
+user.tlm -> kernel.tlm2: "LT / AT 事务" {
+  class: link
+  style.stroke: "#2f6db3"
+  style.stroke-width: 2
+}

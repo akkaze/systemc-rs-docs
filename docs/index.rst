@@ -37,15 +37,11 @@ delta 周期和仿真时间；同时提供 TLM-2.0 的套接字、通用负载�
 
 整体分层：
 
-.. code-block:: text
+.. figure:: /_static/diagrams/architecture.svg
+   :width: 100%
+   :alt: systemc-rs 分层架构
 
-   你的 Rust 模型
-        │  安全 API（RAII 句柄、泛型信号、闭包进程）
-   systemc-rs
-        │  原始声明，零额外抽象
-   systemc-sys  ──  shim/systemc_shim.cpp  ──  libsystemc（2.3.x / 3.0.x）
-                                                      │
-                                                  C++ 仿真内核
+   从 Rust 模型到 SystemC 内核的调用路径，右侧虚线是 C++ 模块互操作。
 
 
 三十秒示例

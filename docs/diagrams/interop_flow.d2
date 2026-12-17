@@ -1,0 +1,137 @@
+direction: right
+
+classes: {
+  action: {
+    shape: rectangle
+    style: {
+      fill: "#eef4ff"
+      stroke: "#3b6ea5"
+      stroke-width: 2
+      border-radius: 8
+      font-color: "#16395c"
+    }
+  }
+  terminal: {
+    shape: oval
+    style: {
+      fill: "#e9f7ec"
+      stroke: "#2e7d32"
+      stroke-width: 2
+      font-color: "#1b4d1f"
+    }
+  }
+  decision: {
+    shape: diamond
+    style: {
+      fill: "#fff8e1"
+      stroke: "#b26a00"
+      stroke-width: 2
+      font-color: "#5a3600"
+    }
+  }
+  failure: {
+    shape: rectangle
+    style: {
+      fill: "#fdecea"
+      stroke: "#c62828"
+      stroke-width: 2
+      border-radius: 8
+      font-color: "#7f1d1d"
+    }
+  }
+  edge: {
+    style: {
+      stroke: "#5b6b7c"
+      font-color: "#5b6b7c"
+    }
+  }
+}
+
+start: "创建 C++ 模型\n（elaboration 阶段）" {
+  class: terminal
+}
+
+rust: "创建 Rust 时钟 / 信号 / 套接字" {
+  class: action
+}
+
+bind: "按层次名绑定\nbind_external" {
+  class: action
+}
+
+status: "BindStatus?" {
+  class: decision
+}
+
+ok: "注册传输与后向回调" {
+  class: action
+}
+
+run: "Simulator::run 推进仿真" {
+  class: action
+}
+
+kind: "事务类型?" {
+  class: decision
+}
+
+lt: "b_transport\n阻塞传输" {
+  class: action
+}
+
+at: "nb_transport_fw / bw\n四阶段握手" {
+  class: action
+}
+
+done: "仿真结束，检查两侧状态" {
+  class: terminal
+}
+
+missing: "NotFound：检查层次名" {
+  class: failure
+}
+
+wrong: "WrongKind：检查套接字 / 端口类型" {
+  class: failure
+}
+
+start -> rust: "同一进程" {
+  class: edge
+}
+rust -> bind: {
+  class: edge
+}
+bind -> status: {
+  class: edge
+}
+status -> ok: "Ok" {
+  class: edge
+}
+status -> missing: "NotFound" {
+  class: edge
+  style.stroke: "#c62828"
+}
+status -> wrong: "WrongKind" {
+  class: edge
+  style.stroke: "#c62828"
+}
+ok -> run: {
+  class: edge
+}
+run -> kind: "每个事务" {
+  class: edge
+}
+kind -> lt: "LT" {
+  class: edge
+  style.stroke: "#2f6db3"
+}
+kind -> at: "AT" {
+  class: edge
+  style.stroke: "#7b3fa0"
+}
+lt -> done: {
+  class: edge
+}
+at -> done: {
+  class: edge
+}

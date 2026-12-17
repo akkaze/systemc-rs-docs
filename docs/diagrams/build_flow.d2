@@ -1,0 +1,100 @@
+direction: down
+
+classes: {
+  decision: {
+    shape: diamond
+    style: {
+      fill: "#fff8e1"
+      stroke: "#b26a00"
+      stroke-width: 2
+      font-color: "#5a3600"
+    }
+  }
+  action: {
+    shape: rectangle
+    style: {
+      fill: "#eef4ff"
+      stroke: "#3b6ea5"
+      stroke-width: 2
+      border-radius: 8
+      font-color: "#16395c"
+    }
+  }
+  build: {
+    shape: rectangle
+    style: {
+      fill: "#e9f7ec"
+      stroke: "#2e7d32"
+      stroke-width: 2
+      border-radius: 8
+      font-color: "#1b4d1f"
+    }
+  }
+  failure: {
+    shape: rectangle
+    style: {
+      fill: "#fdecea"
+      stroke: "#c62828"
+      stroke-width: 2
+      border-radius: 8
+      font-color: "#7f1d1d"
+    }
+  }
+  edge: {
+    style: {
+      stroke: "#5b6b7c"
+      font-color: "#5b6b7c"
+    }
+  }
+}
+
+has_home: "SYSTEMC_HOME 存在?" {
+  class: decision
+}
+home: "使用 \$SYSTEMC_HOME/include\n与库目录" {
+  class: action
+}
+has_sub: "third_party/systemc/\nCMakeLists.txt 存在?" {
+  class: decision
+}
+cmake: "CMake 构建静态库\nC++17 + PIC" {
+  class: build
+}
+pkg: "pkg-config systemc" {
+  class: build
+}
+fail: "报错并提示三种方式" {
+  class: failure
+}
+shim: "编译 shim/systemc_shim.cpp\n输出链接参数" {
+  class: build
+}
+
+has_home -> home: "是" {
+  class: edge
+  style.stroke: "#2e7d32"
+}
+has_home -> has_sub: "否" {
+  class: edge
+}
+has_sub -> cmake: "是" {
+  class: edge
+  style.stroke: "#2e7d32"
+}
+has_sub -> pkg: "否" {
+  class: edge
+}
+pkg -> fail: "失败" {
+  class: edge
+  style.stroke: "#c62828"
+}
+home -> shim: {
+  class: edge
+}
+cmake -> shim: {
+  class: edge
+}
+pkg -> shim: "成功" {
+  class: edge
+  style.stroke: "#2e7d32"
+}

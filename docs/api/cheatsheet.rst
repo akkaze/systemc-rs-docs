@@ -113,6 +113,30 @@ TLM
    * - ``tlm_utils::tlm_quantumkeeper``
      - ``tlm::QuantumKeeper``
 
+与 C++ 模块互操作
+-----------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 42 58
+
+   * - C++ 侧
+     - systemc-rs
+   * - ``sc_find_object`` + ``dynamic_cast``
+     - 按层次名绑定，路径形如 ``"cpp_mem.target"``
+   * - ``tlm_target_socket<>``
+     - ``TlmInitiator::bind_external(path)``
+   * - ``tlm_initiator_socket<>``
+     - ``TlmTarget::bind_external(path)``
+   * - ``sc_in<T>`` / ``sc_out<T>`` / ``sc_inout<T>``
+     - ``Signal<T>::bind_external_port(path)``
+   * - ``sc_signal<T>``
+     - ``Port<T>::bind_external_signal(path)``
+   * - ``sc_in<bool>`` 时钟端口
+     - ``Clock::bind_external_port(path)``
+   * - 绑定结果
+     - ``BindStatus::{Ok,NotFound,WrongKind}``
+
 层次与报告
 ----------
 

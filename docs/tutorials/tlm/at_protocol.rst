@@ -9,13 +9,11 @@ AT（Approximately Timed）把一次总线事务拆成请求与响应两段，�
 四个阶段
 --------
 
-.. code-block:: text
+.. figure:: /_static/diagrams/at_protocol_sequence.svg
+   :width: 100%
+   :alt: AT 四阶段握手的时序
 
-   initiator                    target
-      │  BEGIN_REQ  ──────────────►│  on_nb_transport_fw
-      │  END_REQ    ◄──────────────│  on_nb_transport_bw（后向）
-      │  BEGIN_RESP ◄──────────────│
-      │  END_RESP   ──────────────►│
+   ``BEGIN_REQ`` 与 ``END_RESP`` 走前向路径，``END_REQ`` 与 ``BEGIN_RESP`` 走后向路径。
 
 .. list-table::
    :header-rows: 1

@@ -4,6 +4,12 @@ Analysis 监控器
 analysis 接口适合“只观察、不响应”的组件：覆盖率收集、日志、协议检查器、
 事务监视器等。
 
+.. figure:: /_static/diagrams/tlm1_analysis_flow.svg
+   :width: 100%
+   :alt: analysis 端口向多个订阅者广播
+
+   一个发布端可以把同一事务同步广播给任意数量的订阅者。
+
 发布端与订阅端
 --------------
 
@@ -71,3 +77,28 @@ analysis 接口适合“只观察、不响应”的组件：覆盖率收集、�
    });
    // ……运行仿真……
    assert_eq!(*received.borrow(), vec![42, 43]);
+
+与 quantum keeper 配合
+----------------------
+
+analysis 本身不携带时间，但发布端通常运行在 LT 模型中，可以用
+``QuantumKeeper`` 把多次广播与传输压在同一个量子内，减少调度切换：
+
+.. code-block:: rust
+
+   use systemc_rs::tlm::QuantumKeeper;
+
+   let keeper = QuantumKeeper::new();
+   keeper.set_global_quantum(Time::from_ns(100.0));
+
+   let stimulus = Module::new("stimulus");
+   stimulus.thread("run", &[], move || {
+       keeper.reset();
+       for value in 0..3 {
+           analysis.write(value);
+           keeper.inc(Time::from_ns(10.0));
+       }
+       keeper.sync();
+       Simulator::stop();
+   });
+   Simulator::run(Time::from_ns(50.0));

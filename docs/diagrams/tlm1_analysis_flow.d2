@@ -1,0 +1,80 @@
+direction: right
+
+classes: {
+  producer: {
+    shape: rectangle
+    style: {
+      fill: "#eef4ff"
+      stroke: "#3b6ea5"
+      stroke-width: 2
+      border-radius: 8
+      font-color: "#16395c"
+    }
+  }
+  port: {
+    shape: hexagon
+    style: {
+      fill: "#fff8e1"
+      stroke: "#b26a00"
+      stroke-width: 2
+      font-color: "#5a3600"
+    }
+  }
+  subscriber: {
+    shape: rectangle
+    style: {
+      fill: "#e9f7ec"
+      stroke: "#2e7d32"
+      stroke-width: 2
+      border-radius: 8
+      font-color: "#1b4d1f"
+    }
+  }
+  monitor: {
+    shape: document
+    style: {
+      fill: "#f5ecfb"
+      stroke: "#7b3fa0"
+      stroke-width: 2
+      font-color: "#45205c"
+    }
+  }
+  edge: {
+    style: {
+      stroke: "#5b6b7c"
+      font-color: "#5b6b7c"
+    }
+  }
+}
+
+producer: "producer\nwrite(txn)" {
+  class: producer
+}
+port: "tlm_analysis_port" {
+  class: port
+}
+scoreboard: "scoreboard\n订阅者" {
+  class: subscriber
+}
+monitor: "transaction monitor" {
+  class: monitor
+}
+coverage: "coverage 收集" {
+  class: subscriber
+}
+
+producer -> port: "write" {
+  class: edge
+}
+port -> scoreboard: "write(txn)" {
+  class: edge
+  style.stroke: "#2e7d32"
+}
+port -> monitor: "write(txn)" {
+  class: edge
+  style.stroke: "#7b3fa0"
+}
+port -> coverage: "write(txn)" {
+  class: edge
+  style.stroke: "#b26a00"
+}

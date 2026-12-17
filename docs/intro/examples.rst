@@ -31,6 +31,9 @@
    * - ``fifo_producer_consumer``
      - ``cargo run --example fifo_producer_consumer``
      - FIFO 背压与阻塞握手
+   * - ``interop``
+     - ``cargo run --example interop --features interop-example``
+     - Rust 主程序与 C++ SystemC 模型双向互操作（LT/AT、端口与信号）
 
 ``counter`` 的输出（截选）：
 

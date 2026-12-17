@@ -4,28 +4,11 @@
 分层
 ----
 
-.. code-block:: text
+.. figure:: /_static/diagrams/architecture.svg
+   :width: 100%
+   :alt: systemc-rs 的分层架构
 
-   ┌──────────────────────────────────────────────┐
-   │ 用户模型（Rust）                              │
-   │   Signal / Clock / Event / Module 闭包        │
-   │   TLM 套接字与传输回调                        │
-   └───────────────────┬──────────────────────────┘
-                       │ 安全 API
-   ┌───────────────────▼──────────────────────────┐
-   │ systemc-rs                                    │
-   │   Time、句柄封装、闭包注册、panic 隔离        │
-   └───────────────────┬──────────────────────────┘
-                       │ extern "C"（手写声明）
-   ┌───────────────────▼──────────────────────────┐
-   │ systemc-sys + shim/systemc_shim.cpp           │
-   │   类型擦除信号、进程宿主、事件、VCD           │
-   └───────────────────┬──────────────────────────┘
-                       │ C++ 调用
-   ┌───────────────────▼──────────────────────────┐
-   │ libsystemc（2.3.x / 3.0.x）                  │
-   │   调度器、delta 周期、时间、层次结构          │
-   └──────────────────────────────────────────────┘
+   从 Rust 用户模型到 SystemC 内核的调用路径；右侧虚线表示按层次名与既有 C++ 模型互操作。
 
 为什么不直接用 bindgen
 ----------------------
@@ -98,14 +81,9 @@ panic 不允许穿越 C++ 栈帧，因此回调入口使用 ``catch_unwind``；�
 
 ``build.rs`` 的决策流程：
 
-.. code-block:: text
-
-   SYSTEMC_HOME 存在？
-     ├─ 是 → 使用 $SYSTEMC_HOME/include 与库目录
-     └─ 否 → third_party/systemc/CMakeLists.txt 存在？
-              ├─ 是 → CMake 构建静态库（C++17、PIC）
-              └─ 否 → pkg-config systemc
-                       └─ 失败 → 报错并提示三种方式
+.. figure:: /_static/diagrams/build_flow.svg
+   :width: 92%
+   :alt: SystemC 定位与 shim 构建流程
 
 随后编译 ``shim/systemc_shim.cpp``（C++17 + ``SC_DISABLE_API_VERSION_CHECK``），
 并输出链接参数（``-lsystemc``、``-lpthread``）。
