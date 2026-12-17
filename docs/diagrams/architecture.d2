@@ -1,4 +1,6 @@
-direction: down
+grid-rows: 5
+vertical-gap: 70
+**.style.font-size: 20
 
 classes: {
   rust: {
@@ -43,6 +45,7 @@ classes: {
   }
   link: {
     style: {
+      font-size: 24
       stroke: "#5b6b7c"
       font-color: "#5b6b7c"
     }
@@ -51,6 +54,8 @@ classes: {
 
 user: "Rust 用户模型" {
   class: rust
+  grid-columns: 3
+  grid-gap: 20
   signals: "Signal / Clock / Event"
   processes: "Module 闭包 / 时间"
   tlm: "TlmInitiator / TlmTarget"
@@ -58,6 +63,8 @@ user: "Rust 用户模型" {
 
 safe: "systemc-rs 安全 API" {
   class: rust
+  grid-columns: 3
+  grid-gap: 20
   handles: "类型化句柄与生命周期"
   bind: "bind_external / BindStatus"
   guard: "panic 隔离与错误映射"
@@ -65,13 +72,17 @@ safe: "systemc-rs 安全 API" {
 
 sys: "systemc-sys + shim" {
   class: bridge
+  grid-columns: 3
+  grid-gap: 20
   ffi: "extern \"C\" 手写声明"
-  shim: "systemc_shim.cpp"
+  shim: "shim/*.cpp + systemc_shim.h"
   meta: "links = \"systemc\" 路径元数据"
 }
 
 kernel: "SystemC 内核" {
   class: kernel
+  grid-columns: 3
+  grid-gap: 20
   objects: "sc_object 层级树"
   channels: "sc_signal / sc_port / sc_clock"
   tlm2: "tlm_initiator_socket / tlm_target_socket"
@@ -79,10 +90,18 @@ kernel: "SystemC 内核" {
 
 cpp: "既有 C++ 模型" {
   class: cpp
+  grid-columns: 3
+  grid-gap: 20
   target: "example_target"
   initiator: "example_initiator"
   custom: "自有 sc_module"
 }
+
+user.style.font-size: 28
+safe.style.font-size: 28
+sys.style.font-size: 28
+kernel.style.font-size: 28
+cpp.style.font-size: 28
 
 user -> safe: "安全 API" {
   class: link

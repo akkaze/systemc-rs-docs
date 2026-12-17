@@ -1,4 +1,5 @@
 direction: right
+**.style.font-size: 20
 
 classes: {
   action: {
@@ -42,6 +43,7 @@ classes: {
   }
   edge: {
     style: {
+      font-size: 24
       stroke: "#5b6b7c"
       font-color: "#5b6b7c"
     }
@@ -51,7 +53,7 @@ classes: {
 init: "Rust 发起端\nget_direct_mem_ptr(addr, len)" {
   class: action
 }
-target: "C++ 目标端\nget_direct_mem_ptr" {
+target: "目标端\nget_direct_mem_ptr" {
   class: action
 }
 check: "地址区间\n合法?" {

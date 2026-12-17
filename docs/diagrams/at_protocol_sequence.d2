@@ -1,10 +1,21 @@
-shape: sequence_diagram
+shape: sequence-diagram
+**.style.font-size: 20
 
 initiator: "发起端"
 target: "目标端"
 
-initiator -> target: "nb_transport_fw(BEGIN_REQ)"
-target -> initiator: "TLM_UPDATED, phase = END_REQ"
-initiator -> target: "END_REQ 确认"
-target -> initiator: "nb_transport_bw(BEGIN_RESP)"
-initiator -> target: "END_RESP"
+initiator -> target: "nb_transport_fw(BEGIN_REQ)" {
+  style.font-size: 24
+}
+target -> initiator: "TLM_UPDATED, phase = END_REQ" {
+  style.font-size: 24
+}
+initiator -> target: "END_REQ 确认" {
+  style.font-size: 24
+}
+target -> initiator: "nb_transport_bw(BEGIN_RESP)" {
+  style.font-size: 24
+}
+initiator -> target: "END_RESP" {
+  style.font-size: 24
+}

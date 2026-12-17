@@ -42,6 +42,7 @@ LT（Loosely Timed）模型只关心事务功能和总延迟，不关心每个�
    let keeper = QuantumKeeper::new();
    keeper.set_global_quantum(Time::from_ns(100.0));
 
+   // 在 SC_THREAD 中执行：inc 超过量子时也会隐式同步
    keeper.reset();
    for _ in 0..10 {
        let mut delay = Time::ZERO;
@@ -49,6 +50,27 @@ LT（Loosely Timed）模型只关心事务功能和总延迟，不关心每个�
        keeper.inc(delay);            // 本地累加，不一定立即让出
    }
    keeper.sync();                    // 一次性同步回调度器
+
+.. list-table::
+   :header-rows: 1
+   :widths: 32 68
+
+   * - 方法
+     - 作用
+   * - ``QuantumKeeper::new()``
+     - 创建 keeper，使用前设置全局量子
+   * - ``set_global_quantum(Time)``
+     - 设置允许的最大本地偏移
+   * - ``reset()``
+     - 清零本地偏移（每个线程周期开始时调用）
+   * - ``inc(Time)``
+     - 累加延迟；超过量子时自动 ``sync``
+   * - ``sync()``
+     - 把本地时间同步回调度器，只能在 ``SC_THREAD`` 中调用
+   * - ``local_time()``
+     - 当前本地偏移
+   * - ``current_time()``
+     - 本地时间对应的绝对仿真时间
 
 .. list-table::
    :header-rows: 1
