@@ -1,0 +1,56 @@
+direction: right
+**.style.font-size: 20
+
+classes: {
+  relation: {
+    style: {
+      font-size: 24
+      stroke: "#5b6b7c"
+      font-color: "#5b6b7c"
+    }
+  }
+}
+
+TlmInitiator: {
+  shape: class
+
+  +bind(target)
+  +bind_external(path): BindStatus
+  +b_transport(txn, delay)
+  +nb_transport_fw(txn, phase, delay): Sync
+  +get_direct_mem_ptr(txn, dmi): bool
+  +transport_dbg(txn): u32
+  +on_nb_transport_bw(callback)
+  +on_invalidate_dmi(callback)
+}
+
+TlmTarget: {
+  shape: class
+
+  +bind_external(path): BindStatus
+  +on_b_transport(callback)
+  +on_nb_transport_fw(callback)
+  +on_get_direct_mem_ptr(callback)
+  +on_transport_dbg(callback)
+}
+
+Transaction: {
+  shape: class
+
+  +command(): Command
+  +address(): u64
+  +data(): "&[u8]"
+  +data_mut(): "&mut [u8]"
+  +set_response(response)
+  +set_byte_enable(enable)
+}
+
+TlmInitiator -> TlmTarget: "bind / LT / AT" {
+  class: relation
+}
+TlmInitiator -> Transaction: "拥有并发起" {
+  class: relation
+}
+TlmTarget -> Transaction: "回调借用 TransactionRef" {
+  class: relation
+}

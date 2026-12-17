@@ -20,6 +20,12 @@ TLM-2.0
    * - 通用负载
      - 命令、地址、数据、字节使能、streaming width、响应状态
 
+.. figure:: /_static/diagrams/tlm_classes.svg
+   :width: 100%
+   :alt: TlmInitiator、TlmTarget 与 Transaction 的 UML 类型关系
+
+   发起端拥有事务并调用传输接口；目标端通过回调接收借用的 ``TransactionRef``。
+
 发起端与目标端
 --------------
 
