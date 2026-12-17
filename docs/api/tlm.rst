@@ -185,6 +185,10 @@ C++ ``T::ID``；既有 C++ 扩展类型需要显式适配，不能按 Rust ``Typ
 ``copy_from()``。C++ 适配层可包含 ``systemc_tlm_extension.hpp``，通过
 ``get_native_extension<T>()`` / ``set_native_extension()`` 使用真实 ``T::ID``。
 
+Rust 可为扩展中的 C 布局数据实现 ``NativeExtension``，再调用
+``native_extension::<T>()`` / ``native_extension_mut::<T>()`` 取得借用视图。该视图不拥有
+C++ 对象；可变视图直接写回原生数据，创建、释放和深拷贝仍由 C++ 负责。
+
 自定义协议
 ----------
 
