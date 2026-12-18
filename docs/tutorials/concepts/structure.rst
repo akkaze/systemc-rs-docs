@@ -120,6 +120,12 @@ SystemC 规定端口必须挂在某个 ``sc_module`` 下。本封装为每个端
                self.value.write(self.value.read().wrapping_add(1));
            }
        }
+
+       #[thread]
+       fn worker(&self) {
+           systemc_rs::wait(Time::from_ns(10.0));
+           systemc_rs::wait(Time::from_ns(10.0));
+       }
    }
 
    let counter = Counter::new(); // 返回 Rc<Counter>
@@ -129,9 +135,11 @@ SystemC 规定端口必须挂在某个 ``sc_module`` 下。本封装为每个端
 ``Rc<Cell<T>>``。
 
 当前 ``#[cthread]`` 是**单拍同步进程**：每个时钟沿调用一次，函数内不需要也不能使用
-``wait().await``。``#[reset]`` 把复位激活沿加入敏感表，复位分支仍写在函数体内。需要
-多次 ``wait`` 的多周期时序继续使用 :doc:`../../api/process` 中的 ``Module::thread``。
-过程宏位于独立的 ``systemc-rs-macros`` crate，默认构建不启用。
+``wait().await``。``#[reset]`` 把复位激活沿加入敏感表，复位分支仍写在函数体内。
+
+``#[thread]`` 展开为 :doc:`../../api/process` 中的 ``Module::thread``。它同样是普通同步
+``fn(&self)``，但可以连续调用 ``wait(Time)``、``wait_event()`` 等函数；函数返回即结束，
+完全不需要 ``async``。过程宏位于独立的 ``systemc-rs-macros`` crate，默认构建不启用。
 
 层次浏览
 --------
